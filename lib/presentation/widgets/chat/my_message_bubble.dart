@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 class MyMessageBubble extends StatelessWidget {
-  const MyMessageBubble({super.key});
+    final String text;
+  final String? imageUrl;
+  const MyMessageBubble({super.key, required this.text, this.imageUrl});
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +19,7 @@ class MyMessageBubble extends StatelessWidget {
           ),
           child: Padding(
             padding: const EdgeInsets.all(8.0),
-            child: Text('Hola como estamos', style: TextStyle(color: Colors.white),),
+            child: Text(text, style: TextStyle(color: Colors.white),),
           ),
         ),
         SizedBox(

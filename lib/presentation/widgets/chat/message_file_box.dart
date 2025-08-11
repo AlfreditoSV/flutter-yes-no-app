@@ -1,14 +1,17 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
-class MessageFileBox extends StatelessWidget {
-  const MessageFileBox({super.key});
+class MessageFileBox extends ConsumerWidget {
+
+  final ValueChanged<String> onValue;
+  const MessageFileBox({required this.onValue, super.key});
 
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
 
-    final ColorScheme color = Theme.of(context).colorScheme;
+
+    //final ColorScheme color = Theme.of(context).colorScheme;
 
     final textController=TextEditingController();
 
@@ -28,8 +31,8 @@ class MessageFileBox extends StatelessWidget {
         filled: true,
         suffixIcon: IconButton(onPressed: (){
           final textValue=textController.value.text;
-          print ('Por boton de Icon, $textValue');
-          textController.clear();
+           textController.clear();
+           onValue(textValue);
 
         }, icon: Icon(Icons.send_outlined))
 
@@ -41,9 +44,9 @@ class MessageFileBox extends StatelessWidget {
       controller: textController,
       decoration: decorationInput,
       onFieldSubmitted: (value) {
-        print('Por FieldSubmitted $value');
         textController.clear();
         focusNode.requestFocus();
+        onValue(value);
 
       },
    
